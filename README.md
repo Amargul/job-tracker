@@ -6,7 +6,7 @@ A personal project to track job applications (company, role, status, follow-up d
 
 ## Plan
 1. API skeleton (NestJS) - done 10 Dec 2026
-2. Connect MongoDB Atlas (free tier) with Mongoose
+2. Connect MongoDB Atlas (free tier) with Mongoose - done 11 Dec 2026 (`GET /health` checks the database)
 3. Endpoints to add, list, update and delete applications, with input validation
 4. Tests for the endpoints
 5. Docker: Dockerfile and docker-compose
@@ -23,4 +23,4 @@ npm run test:e2e    # end-to-end tests
 ```
 
 ## Secrets
-Database and API keys go in `api/.env`, which is never committed. A template will be added as `api/.env.example`.
+Database and API keys go in `api/.env`, which is never committed. Copy `api/.env.example` to start.

@@ -23,6 +23,14 @@ describe('AppController (e2e)', () => {
       .expect('Hello World!');
   });
 
+  // Uses the real database from api/.env, so it proves the connection works.
+  it('/health (GET) reaches the database', () => {
+    return request(app.getHttpServer())
+      .get('/health')
+      .expect(200)
+      .expect({ status: 'ok', database: 'up' });
+  });
+
   afterEach(async () => {
     await app.close();
   });
