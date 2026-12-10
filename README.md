@@ -7,8 +7,8 @@ A personal project to track job applications (company, role, status, follow-up d
 ## Plan
 1. API skeleton (NestJS) - done 10 Dec 2026
 2. Connect MongoDB Atlas (free tier) with Mongoose - done 11 Dec 2026 (`GET /health` checks the database)
-3. Endpoints to add, list, update and delete applications, with input validation
-4. Tests for the endpoints
+3. Endpoints to add, list, update and delete applications, with input validation - done 11 Dec 2026
+4. Tests for the endpoints - done 11 Dec 2026 (an e2e test for every route and its main errors)
 5. Docker: Dockerfile and docker-compose
 6. AI feature: paste a job description and get the required skills and a match score
 7. Next.js page to view and manage applications

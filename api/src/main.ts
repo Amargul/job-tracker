@@ -8,6 +8,6 @@ async function bootstrap() {
   // Close the database connection cleanly when the process is stopped.
   app.enableShutdownHooks();
   const config = app.get<ConfigService<Env, true>>(ConfigService);
-  await app.listen(config.get('PORT', { infer: true }));
+  await app.listen(config.get('PORT', { infer: true }), config.get('HOST', { infer: true }));
 }
 await bootstrap();
