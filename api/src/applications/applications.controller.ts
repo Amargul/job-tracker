@@ -1,9 +1,11 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query } from '@nestjs/common';
 import {
+  analyzeApplicationSchema,
   createApplicationSchema,
   listApplicationsQuerySchema,
   objectIdSchema,
   updateApplicationSchema,
+  type AnalyzeApplication,
   type CreateApplication,
   type ListApplicationsQuery,
   type UpdateApplication,
@@ -35,6 +37,15 @@ export class ApplicationsController {
     @Body({ schema: updateApplicationSchema }) body: UpdateApplication,
   ) {
     return this.applications.update(id, body);
+  }
+
+  // Returns 201 (the default for POST). The body is the analysis only.
+  @Post(':id/analysis')
+  analyze(
+    @Param('id', { schema: objectIdSchema }) id: string,
+    @Body({ schema: analyzeApplicationSchema }) body: AnalyzeApplication,
+  ) {
+    return this.applications.analyze(id, body);
   }
 
   @Delete(':id')

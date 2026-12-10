@@ -12,7 +12,7 @@ A personal project to track job applications (company, role, status, follow-up d
 3. Endpoints to add, list, update and delete applications, with input validation - done 11 Dec 2026
 4. Tests for the endpoints - done 11 Dec 2026 (an e2e test for every route and its main errors)
 5. Docker (Dockerfile and docker-compose) and CI with GitHub Actions - done 11 Dec 2026
-6. AI feature: paste a job description and get the required skills and a match score
+6. AI feature: paste a job description and get the required skills and a match score - done 11 Dec 2026 (`POST /applications/:id/analysis`, uses Google Gemini)
 7. Next.js page to view and manage applications
 
 ## Run the API locally
@@ -34,4 +34,4 @@ docker compose down            # stop (add -v to also delete the local database)
 On every push, GitHub Actions lints, builds and tests the API against a MongoDB container. It then builds the Docker image, starts it with docker compose, and checks `/health` and a real create-and-list. See `.github/workflows/ci.yml`.
 
 ## Secrets
-Database and API keys go in `api/.env`, which is never committed. Copy `api/.env.example` to start. CI needs no secrets: it uses its own MongoDB container.
+Database and API keys go in `api/.env`, which is never committed. Copy `api/.env.example` to start. The Gemini key (`JOB_TRACKER_GEMINI_API_KEY`) also goes in `api/.env`. Docker Compose does not read `api/.env`: set the key in your shell or in the repo-root `.env` (git-ignored) before `docker compose up`. CI needs no secrets: it uses its own MongoDB container.

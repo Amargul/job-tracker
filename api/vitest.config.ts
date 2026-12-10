@@ -8,5 +8,8 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.spec.ts'],
+    // Blank key so tests never use a real one. dotenv does not overwrite a variable that
+    // already exists, so the app sees no key even when api/.env has one.
+    env: { JOB_TRACKER_GEMINI_API_KEY: '' },
   },
 });

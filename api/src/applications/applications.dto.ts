@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { normalize } from '../analysis/score-analysis.js';
 import { APPLICATION_STATUSES } from './application.schema.js';
 
 /** A MongoDB id: 24 hexadecimal characters. */
@@ -54,6 +55,28 @@ export const updateApplicationSchema = z
   .partial()
   .refine((changes) => Object.keys(changes).length > 0, 'Nothing to update');
 export type UpdateApplication = z.infer<typeof updateApplicationSchema>;
+
+// Removes repeated skills ("React" and "react"), keeping the first spelling and the order.
+function dedupeSkills(skills: string[]): string[] {
+  const seen = new Set<string>();
+  return skills.filter((skill) => {
+    const key = normalize(skill);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+// The body of POST /applications/:id/analysis. The job post is used once and never stored.
+export const analyzeApplicationSchema = z.strictObject({
+  jobDescription: z.string().trim().min(50).max(20000),
+  skills: z
+    .array(z.string().trim().min(1).max(60))
+    .min(1)
+    .max(100)
+    .transform(dedupeSkills),
+});
+export type AnalyzeApplication = z.infer<typeof analyzeApplicationSchema>;
 
 export const listApplicationsQuerySchema = z.object({
   status: fields.status.optional(),

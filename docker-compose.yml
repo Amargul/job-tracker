@@ -20,6 +20,10 @@ services:
       MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/jobtracker}
       HOST: 0.0.0.0
       PORT: 3000
+      # Optional AI analysis key. Compose reads these from your shell or the repo-root .env
+      # (git-ignored), NOT from api/.env. Empty means the analysis route answers 503.
+      JOB_TRACKER_GEMINI_API_KEY: ${JOB_TRACKER_GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:
