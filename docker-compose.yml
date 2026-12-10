@@ -1,0 +1,30 @@
+# Starts the API and a local MongoDB with one command:
+#   docker compose up -d --build
+# The API is then at http://127.0.0.1:3000 (this computer only).
+services:
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./api
+    environment:
+      # The local MongoDB above. To use Atlas instead, set MONGODB_URI in your shell
+      # or in a .env file next to this one (never committed).
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/jobtracker}
+      HOST: 0.0.0.0
+      PORT: 3000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:

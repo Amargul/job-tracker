@@ -1,0 +1,17 @@
+# Never send these into the Docker image
+.env
+.env.*
+!.env.example
+node_modules
+dist
+coverage
+*.tsbuildinfo
+*.log
+
+# Not needed to build or run the API
+test
+*.md
+.claude
+.agents
+AGENTS.md
+CLAUDE.md

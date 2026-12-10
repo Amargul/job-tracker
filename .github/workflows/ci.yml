@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Lint, build and test
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    defaults:
+      run:
+        working-directory: api
+    env:
+      # A MongoDB container for the tests, so no secrets are needed.
+      MONGODB_URI: mongodb://localhost:27017/jobtracker
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+      - run: npm run test:e2e
+
+  docker:
+    name: Docker image and compose
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image and start the API with MongoDB
+        run: docker compose up -d --build --wait --wait-timeout 180
+      - name: Check /health
+        run: curl -fsS http://127.0.0.1:3000/health
+      - name: Create and list an application
+        run: |
+          curl -fsS -X POST http://127.0.0.1:3000/applications \
+            -H 'Content-Type: application/json' \
+            -d '{"company":"CI Check","role":"Developer"}'
+          curl -fsS http://127.0.0.1:3000/applications | grep -q '"company":"CI Check"'
+      - name: Show the API logs if something failed
+        if: failure()
+        run: docker compose logs api
+      - name: Stop and remove the containers
+        if: always()
+        run: docker compose down -v
