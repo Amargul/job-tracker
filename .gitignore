@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Secrets: never commit (copy .env.example to .env and fill it in yourself)
+.env
+.env.*
+!.env.example
+
+# AI-tool helper files from the NestJS CLI (kept on this laptop, not published)
+api/.claude/
+api/.agents/
+api/AGENTS.md
+api/CLAUDE.md
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# TypeScript incremental build info
+*.tsbuildinfo
